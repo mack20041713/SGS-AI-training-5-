@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4faf6;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .container {
+      background: #ffffff;
+      width: 500px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-top: 6px solid #2e7d32;
+    }
+    h2 {
+      color: #2e7d32;
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #2e7d32;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #c8e6c9;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .thankyou {
+      text-align: center;
+      color: #2e7d32;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h2>교육에 적극적인 참여 감사합니다.</h2>
+
+  <form id="surveyForm">
+    
+    <label>참여일</label>
+    <input type="date" id="date" required>
+
+    <label>과정명</label>
+    <input type="text" id="course" required>
+
+    <label>새롭게 알게 된 점</label>
+    <textarea id="learned" rows="3" required></textarea>
+
+    <label>소감</label>
+    <textarea id="impression" rows="3" required></textarea>
+
+    <label>꼭 적용하고 싶은 점</label>
+    <textarea id="apply" rows="3" required></textarea>
+
+    <button type="button" onclick="submitForm()">설문 제출</button>
+  </form>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+function submitForm() {
+  const data = {
+    date: document.getElementById("date").value,
+    course: document.getElementById("course").value,
+    learned: document.getElementById("learned").value,
+    impression: document.getElementById("impression").value,
+    apply: document.getElementById("apply").value
+  };
+
+  google.script.run.withSuccessHandler(function() {
+    document.getElementById("surveyForm").style.display = "none";
+    document.getElementById("result").innerHTML =
+      "<div class='thankyou'>🎉 다음 교육에 또 만나요~<br>소중한 의견 감사합니다!</div>";
+  }).saveSurvey(data);
+}
+</script>
+
+</body>
+</html>
